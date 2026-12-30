@@ -6,12 +6,12 @@
   <title>Portal Operasional DKP BC</title>
   <style>
     :root {
-      --bg-color: #f4f6f9;
-      --panel: #ffffff;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
+      --bg-color: #050608;
+      --panel: rgba(12, 15, 22, 0.94);
+      --card: rgba(15, 19, 28, 0.96);
+      --text: #ffffff;
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.16);
       --orange-top: #ff9d42;
       --orange-mid: #f97316;
       --orange-bot: #ea580c;
@@ -24,6 +24,9 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
       background-color: var(--bg-color);
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.90)),
+        url("assets/bg.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -32,8 +35,8 @@
 
     /* Running Text */
     .ticker {
-      background: #ea580c;
-      border-bottom: 2px solid #c2410c;
+      background: #0a0d12;
+      border-bottom: 2px solid #ea580c;
       overflow: hidden;
       white-space: nowrap;
       padding: 7px 0;
@@ -45,6 +48,7 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: #ffffff;
+      text-shadow: 0 0 10px rgba(249, 115, 22, 0.45);
     }
     .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes marquee {
@@ -58,14 +62,14 @@
       align-items: center; justify-content: space-between;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo-wrap {
       width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
-      background: #f8fafc;
+      background: #0b0e14;
       border: 1px solid var(--border);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
       display: grid; place-items: center; overflow: hidden;
     }
     .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
@@ -75,35 +79,35 @@
     .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .clock-box {
       text-align: right;
-      background: #f8fafc;
+      background: #090c11;
       border: 1px solid var(--border);
       border-radius: 10px; padding: 7px 12px;
     }
-    .clock-time { font-size: 1.02rem; font-weight: 800; color: #ea580c; font-variant-numeric: tabular-nums; }
+    .clock-time { font-size: 1.02rem; font-weight: 800; color: #fb923c; font-variant-numeric: tabular-nums; }
     .clock-date { font-size: 0.76rem; color: var(--muted); }
 
     .controls {
       display: flex; flex-wrap: wrap; gap: 8px;
       background: var(--panel); padding: 12px; border-radius: 14px;
       border: 1px solid var(--border); margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
     }
     input, select {
-      background: #f8fafc; color: var(--text);
-      border: 1px solid #cbd5e1; border-radius: 9px;
+      background: #090c11; color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 9px;
       padding: 9px 11px; font-size: 0.88rem; outline: none;
     }
-    input:focus, select:focus { border-color: #f97316; background: #ffffff; }
+    input:focus, select:focus { border-color: #f97316; background: #0d121a; }
     input[type="search"] { flex: 1 1 200px; }
 
     .btn-ghost {
-      background: linear-gradient(180deg, #ffffff, #f1f5f9);
-      color: var(--text); border: 1px solid #cbd5e1;
+      background: linear-gradient(180deg, #252c38, #11151d);
+      color: var(--text); border: 1px solid rgba(255, 255, 255, 0.24);
       border-radius: 9px; padding: 8px 13px; font-weight: 700;
       cursor: pointer; font-size: 0.82rem;
-      box-shadow: 0 3px 0 #cbd5e1;
+      box-shadow: 0 3px 0 #05070a;
     }
-    .btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
+    .btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #05070a; }
 
     .grid {
       display: grid;
@@ -111,42 +115,42 @@
       gap: 14px;
     }
     .card {
-      background: var(--card);
+      background: linear-gradient(165deg, rgba(24, 30, 42, 0.96), rgba(7, 9, 13, 0.98));
       border: 1px solid var(--border);
       border-radius: 16px; padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       transition: transform .15s ease, border-color .15s ease;
     }
-    .card:hover { transform: translateY(-3px); border-color: #fdba74; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(249, 115, 22, 0.75); }
 
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
     .badges { display: flex; gap: 4px; flex-wrap: wrap; }
     .badge {
       font-size: 0.68rem; font-weight: 700; padding: 3px 7px; border-radius: 999px;
-      background: #f1f5f9; color: #334155;
+      background: rgba(255, 255, 255, 0.12); color: #ffffff;
     }
-    .badge.appsheet { background: #dcfce7; color: #166534; }
-    .badge.appscript { background: #e0f2fe; color: #075985; }
+    .badge.appsheet { background: rgba(34, 197, 94, 0.22); color: #86efac; }
+    .badge.appscript { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
 
     .pin {
-      background: transparent; border: none; color: #cbd5e1;
+      background: transparent; border: none; color: #64748b;
       cursor: pointer; font-size: 1.1rem; padding: 0; line-height: 1;
     }
-    .pin.active { color: #f59e0b; }
+    .pin.active { color: #facc15; text-shadow: 0 0 8px rgba(250, 204, 21, 0.65); }
 
     /* Logo seragam di tiap kartu aplikasi */
     .app-logo-box {
       width: 56px; height: 56px;
       border-radius: 14px;
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+      background: #0a0d13;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.75);
       display: grid; place-items: center; overflow: hidden;
     }
     .app-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
     .app-logo-fallback {
-      font-size: 0.85rem; font-weight: 900; color: #ea580c;
+      font-size: 0.85rem; font-weight: 900; color: #fb923c;
     }
 
     .card h2 { margin: 0; font-size: 0.96rem; line-height: 1.3; color: var(--text); }
@@ -160,28 +164,30 @@
       font-weight: 800; letter-spacing: 0.02em; font-size: 0.86rem;
       color: #ffffff;
       background: linear-gradient(180deg, var(--orange-top) 0%, var(--orange-mid) 50%, var(--orange-bot) 100%);
-      border: 1px solid #fb923c;
+      border: 1px solid #fdba74;
       box-shadow:
         0 4px 0 var(--orange-dark),
-        0 6px 14px rgba(234, 88, 12, 0.35);
+        0 0 14px rgba(249, 115, 22, 0.45),
+        0 8px 18px rgba(0, 0, 0, 0.7);
       transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
     }
     .btn-3d-orange:hover {
-      filter: brightness(1.06);
+      filter: brightness(1.07);
       box-shadow:
         0 4px 0 var(--orange-dark),
-        0 8px 18px rgba(234, 88, 12, 0.5);
+        0 0 22px rgba(249, 115, 22, 0.75),
+        0 10px 22px rgba(0, 0, 0, 0.8);
     }
     .btn-3d-orange:active {
       transform: translateY(3px);
-      box-shadow: 0 1px 0 var(--orange-dark), 0 3px 8px rgba(234, 88, 12, 0.35);
+      box-shadow: 0 1px 0 var(--orange-dark), 0 0 10px rgba(249, 115, 22, 0.45);
     }
 
     .admin-panel {
       display: none; background: var(--panel);
-      border: 1px solid #fdba74;
+      border: 1px solid rgba(249, 115, 22, 0.65);
       border-radius: 14px; padding: 14px; margin-bottom: 16px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.7);
     }
     .admin-panel.open { display: block; }
     .admin-grid {
@@ -190,7 +196,7 @@
     }
     .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
     .field input[type="text"] { width: 100%; }
-    .status-msg { margin-top: 8px; font-size: 0.8rem; color: #16a34a; min-height: 16px; }
+    .status-msg { margin-top: 8px; font-size: 0.8rem; color: #86efac; min-height: 16px; }
 
     /* Tampilan Compact Khusus Handphone */
     @media (max-width: 640px) {
@@ -218,7 +224,7 @@
       .app-logo-box img { padding: 3px; }
       .card h2 { font-size: 0.78rem; line-height: 1.25; }
       .card p { font-size: 0.68rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-      .btn-3d-orange { padding: 7px 8px; font-size: 0.74rem; border-radius: 8px; box-shadow: 0 3px 0 var(--orange-dark), 0 4px 10px rgba(234, 88, 12, 0.3); }
+      .btn-3d-orange { padding: 7px 8px; font-size: 0.74rem; border-radius: 8px; box-shadow: 0 3px 0 var(--orange-dark), 0 0 10px rgba(249, 115, 22, 0.4); }
     }
   </style>
 </head>
@@ -326,12 +332,9 @@
     }
 
     function applyBackground(bgSrc) {
-      if (bgSrc) {
-        document.body.style.backgroundImage =
-          `linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.85)), url("${bgSrc}")`;
-      } else {
-        document.body.style.backgroundImage = "none";
-      }
+      const target = bgSrc || "assets/bg.jpg";
+      document.body.style.backgroundImage =
+        `linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.90)), url("${target}")`;
     }
 
     function applyState() {
@@ -372,7 +375,7 @@
           canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext("2d");
           if (opts.mime === "image/jpeg") {
-            ctx.fillStyle = "#ffffff";
+            ctx.fillStyle = "#050608";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
