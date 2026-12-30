@@ -6,14 +6,16 @@
   <title>Portal Operasional DKP BC</title>
   <style>
     :root {
-      --bg-color: #050608;
-      --panel: rgba(10, 13, 18, 0.92);
-      --card: rgba(12, 16, 22, 0.95);
-      --text: #ffffff;
-      --muted: #d1d9e6;
-      --border: rgba(255, 255, 255, 0.18);
-      --neon-green: #22ff66;
-      --neon-green-dark: #0e8a38;
+      --bg-color: #f4f6f9;
+      --panel: #ffffff;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --orange-top: #ff9d42;
+      --orange-mid: #f97316;
+      --orange-bot: #ea580c;
+      --orange-dark: #c2410c;
     }
     * { box-sizing: border-box; }
     body {
@@ -22,9 +24,6 @@
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       color: var(--text);
       background-color: var(--bg-color);
-      background-image:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.90)),
-        url("assets/bg.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -33,20 +32,19 @@
 
     /* Running Text */
     .ticker {
-      background: rgba(0, 0, 0, 0.92);
-      border-bottom: 1px solid rgba(34, 255, 102, 0.4);
+      background: #ea580c;
+      border-bottom: 2px solid #c2410c;
       overflow: hidden;
       white-space: nowrap;
-      padding: 9px 0;
+      padding: 7px 0;
     }
     .ticker-track {
       display: inline-block;
       padding-left: 100%;
       animation: marquee 24s linear infinite;
-      font-size: 0.92rem;
+      font-size: 0.85rem;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 0 10px rgba(34, 255, 102, 0.5);
     }
     .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes marquee {
@@ -54,146 +52,174 @@
       100% { transform: translateX(-100%); }
     }
 
-    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 56px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 18px 16px 48px; }
     header {
-      display: flex; flex-wrap: wrap; gap: 16px;
+      display: flex; flex-wrap: wrap; gap: 14px;
       align-items: center; justify-content: space-between;
       background: var(--panel); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px 20px; margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
+      border-radius: 16px; padding: 14px 18px; margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
-    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
     .brand-logo-wrap {
-      width: 60px; height: 60px; border-radius: 14px;
-      background: linear-gradient(145deg, #1b222c, #080a0d);
-      border: 1px solid rgba(255,255,255,0.25);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.25);
+      width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
       display: grid; place-items: center; overflow: hidden;
     }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
-    h1 { margin: 0; font-size: 1.35rem; color: #ffffff; }
-    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    h1 { margin: 0; font-size: 1.25rem; color: var(--text); }
+    .sub { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
 
-    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .clock-box {
       text-align: right;
-      background: #07090d;
+      background: #f8fafc;
       border: 1px solid var(--border);
-      border-radius: 12px; padding: 9px 14px;
+      border-radius: 10px; padding: 7px 12px;
     }
-    .clock-time { font-size: 1.15rem; font-weight: 800; color: var(--neon-green); font-variant-numeric: tabular-nums; }
-    .clock-date { font-size: 0.82rem; color: var(--muted); }
+    .clock-time { font-size: 1.02rem; font-weight: 800; color: #ea580c; font-variant-numeric: tabular-nums; }
+    .clock-date { font-size: 0.76rem; color: var(--muted); }
 
     .controls {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      background: var(--panel); padding: 14px; border-radius: 14px;
-      border: 1px solid var(--border); margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; gap: 8px;
+      background: var(--panel); padding: 12px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
     input, select {
-      background: #07090d; color: #ffffff;
-      border: 1px solid var(--border); border-radius: 10px;
-      padding: 10px 12px; font-size: 0.92rem; outline: none;
+      background: #f8fafc; color: var(--text);
+      border: 1px solid #cbd5e1; border-radius: 9px;
+      padding: 9px 11px; font-size: 0.88rem; outline: none;
     }
-    input[type="search"] { flex: 1 1 240px; }
+    input:focus, select:focus { border-color: #f97316; background: #ffffff; }
+    input[type="search"] { flex: 1 1 200px; }
 
     .btn-ghost {
-      background: linear-gradient(180deg, #232a35, #11151b);
-      color: #ffffff; border: 1px solid rgba(255,255,255,0.28);
-      border-radius: 10px; padding: 10px 14px; font-weight: 700;
-      cursor: pointer; font-size: 0.88rem;
-      box-shadow: 0 4px 0 #050709, 0 8px 16px rgba(0,0,0,0.65);
+      background: linear-gradient(180deg, #ffffff, #f1f5f9);
+      color: var(--text); border: 1px solid #cbd5e1;
+      border-radius: 9px; padding: 8px 13px; font-weight: 700;
+      cursor: pointer; font-size: 0.82rem;
+      box-shadow: 0 3px 0 #cbd5e1;
     }
-    .btn-ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 #050709; }
+    .btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #cbd5e1; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
     }
     .card {
-      background: linear-gradient(165deg, rgba(26, 32, 42, 0.95), rgba(5, 7, 10, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 18px; padding: 18px;
-      display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.14);
-      transition: transform .18s ease, border-color .18s ease;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      transition: transform .15s ease, border-color .15s ease;
     }
-    .card:hover { transform: translateY(-4px); border-color: rgba(34, 255, 102, 0.7); }
+    .card:hover { transform: translateY(-3px); border-color: #fdba74; }
 
-    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .badges { display: flex; gap: 4px; flex-wrap: wrap; }
     .badge {
-      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      background: rgba(255,255,255,0.14); color: #ffffff;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 7px; border-radius: 999px;
+      background: #f1f5f9; color: #334155;
     }
-    .badge.appsheet { background: rgba(34, 255, 102, 0.2); color: #86efac; }
-    .badge.appscript { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
+    .badge.appsheet { background: #dcfce7; color: #166534; }
+    .badge.appscript { background: #e0f2fe; color: #075985; }
 
     .pin {
-      background: transparent; border: none; color: #94a3b8;
-      cursor: pointer; font-size: 1.15rem; padding: 0 2px;
+      background: transparent; border: none; color: #cbd5e1;
+      cursor: pointer; font-size: 1.1rem; padding: 0; line-height: 1;
     }
-    .pin.active { color: #facc15; text-shadow: 0 0 8px rgba(250,204,21,0.75); }
+    .pin.active { color: #f59e0b; }
 
     /* Logo seragam di tiap kartu aplikasi */
     .app-logo-box {
-      position: relative;
-      width: 68px; height: 68px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, #27303f, #090c10);
-      border: 1px solid rgba(255,255,255,0.3);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.88), inset 0 1px 1px rgba(255,255,255,0.28);
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
       display: grid; place-items: center; overflow: hidden;
     }
-    .app-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .app-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
     .app-logo-fallback {
-      font-size: 0.9rem; font-weight: 900; color: var(--neon-green);
-      letter-spacing: 0.04em;
+      font-size: 0.85rem; font-weight: 900; color: #ea580c;
     }
 
-    .card h2 { margin: 0; font-size: 1.03rem; line-height: 1.35; color: #ffffff; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .card h2 { margin: 0; font-size: 0.96rem; line-height: 1.3; color: var(--text); }
+    .card p { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 
-    /* Tombol Hijau Menyala 3D */
-    .btn-3d-green {
+    /* Tombol Orange 3D */
+    .btn-3d-orange {
       margin-top: auto;
       display: block; text-align: center; text-decoration: none;
-      padding: 11px 14px; border-radius: 12px;
-      font-weight: 900; letter-spacing: 0.02em; font-size: 0.92rem;
-      color: #031508;
-      background: linear-gradient(180deg, #6dff9a 0%, #22ff66 48%, #13b846 100%);
-      border: 1px solid rgba(210, 255, 224, 0.78);
+      padding: 10px 12px; border-radius: 10px;
+      font-weight: 800; letter-spacing: 0.02em; font-size: 0.86rem;
+      color: #ffffff;
+      background: linear-gradient(180deg, var(--orange-top) 0%, var(--orange-mid) 50%, var(--orange-bot) 100%);
+      border: 1px solid #fb923c;
       box-shadow:
-        0 5px 0 var(--neon-green-dark),
-        0 0 18px rgba(34, 255, 102, 0.65),
-        0 10px 22px rgba(0, 0, 0, 0.78);
+        0 4px 0 var(--orange-dark),
+        0 6px 14px rgba(234, 88, 12, 0.35);
       transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
     }
-    .btn-3d-green:hover {
-      filter: brightness(1.08);
+    .btn-3d-orange:hover {
+      filter: brightness(1.06);
       box-shadow:
-        0 5px 0 var(--neon-green-dark),
-        0 0 26px rgba(34, 255, 102, 0.95),
-        0 12px 26px rgba(0, 0, 0, 0.85);
+        0 4px 0 var(--orange-dark),
+        0 8px 18px rgba(234, 88, 12, 0.5);
     }
-    .btn-3d-green:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--neon-green-dark), 0 0 12px rgba(34, 255, 102, 0.6);
+    .btn-3d-orange:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--orange-dark), 0 3px 8px rgba(234, 88, 12, 0.35);
     }
 
     .admin-panel {
       display: none; background: var(--panel);
-      border: 1px solid rgba(34, 255, 102, 0.55);
-      border-radius: 16px; padding: 18px; margin-bottom: 22px;
+      border: 1px solid #fdba74;
+      border-radius: 14px; padding: 14px; margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
     }
     .admin-panel.open { display: block; }
     .admin-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px; margin-top: 12px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px; margin-top: 10px;
     }
-    .field label { display: block; font-size: 0.84rem; color: #ffffff; margin-bottom: 6px; }
+    .field label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
     .field input[type="text"] { width: 100%; }
-    .status-msg { margin-top: 10px; font-size: 0.84rem; color: #86efac; min-height: 18px; }
+    .status-msg { margin-top: 8px; font-size: 0.8rem; color: #16a34a; min-height: 16px; }
+
+    /* Tampilan Compact Khusus Handphone */
+    @media (max-width: 640px) {
+      .wrap { padding: 10px 10px 32px; }
+      header { padding: 10px 12px; gap: 10px; border-radius: 12px; margin-bottom: 10px; }
+      .brand { gap: 9px; }
+      .brand-logo-wrap { width: 40px; height: 40px; border-radius: 10px; }
+      h1 { font-size: 1rem; }
+      .sub { font-size: 0.72rem; }
+      .header-right { width: 100%; justify-content: space-between; }
+      .clock-box { text-align: left; padding: 5px 9px; }
+      .clock-time { font-size: 0.86rem; }
+      .clock-date { font-size: 0.68rem; }
+      .btn-ghost { padding: 6px 10px; font-size: 0.74rem; }
+
+      .controls { padding: 9px; gap: 6px; margin-bottom: 12px; border-radius: 12px; }
+      input, select { padding: 7px 9px; font-size: 0.8rem; }
+      .controls select { flex: 1 1 45%; }
+
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .card { padding: 10px; gap: 7px; border-radius: 12px; }
+      .badge { font-size: 0.6rem; padding: 2px 5px; }
+      .pin { font-size: 0.95rem; }
+      .app-logo-box { width: 40px; height: 40px; border-radius: 10px; }
+      .app-logo-box img { padding: 3px; }
+      .card h2 { font-size: 0.78rem; line-height: 1.25; }
+      .card p { font-size: 0.68rem; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .btn-3d-orange { padding: 7px 8px; font-size: 0.74rem; border-radius: 8px; box-shadow: 0 3px 0 var(--orange-dark), 0 4px 10px rgba(234, 88, 12, 0.3); }
+    }
   </style>
 </head>
 <body>
@@ -209,7 +235,7 @@
         </div>
         <div>
           <h1>Portal Operasional DKP BC</h1>
-          <div class="sub">Pusat akses AppSheet &amp; Apps Script (9 Aplikasi) — Security A5</div>
+          <div class="sub">Pusat akses AppSheet &amp; Apps Script (10 Aplikasi) — Security A5</div>
         </div>
       </div>
 
@@ -224,7 +250,7 @@
 
     <section id="adminPanel" class="admin-panel">
       <strong>Pengaturan Admin</strong>
-      <div class="sub">Logo PNG transparan dipertahankan agar tidak hitam. Untuk tampil di semua perangkat tanpa upload ulang, simpan juga ke <code>assets/logo.png</code> &amp; <code>assets/bg.jpg</code> lalu Push via GitHub Desktop.</div>
+      <div class="sub">Perubahan upload hanya tersimpan di browser ini. Untuk semua perangkat, simpan file ke repositori GitHub.</div>
       <div class="admin-grid">
         <div class="field">
           <label>Teks Running Text</label>
@@ -235,13 +261,13 @@
           <input id="logoUpload" type="file" accept="image/*" />
         </div>
         <div class="field">
-          <label>Upload Background (JPG/PNG)</label>
+          <label>Upload Background (Opsional)</label>
           <input id="bgUpload" type="file" accept="image/*" />
         </div>
       </div>
       <div id="adminStatus" class="status-msg"></div>
-      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
-        <button id="saveAdmin" class="btn-3d-green" style="margin-top:0; padding:10px 18px;">Simpan Perubahan</button>
+      <div style="display:flex; gap:8px; margin-top:8px; flex-wrap:wrap;">
+        <button id="saveAdmin" class="btn-3d-orange" style="margin-top:0; padding:8px 16px;">Simpan Perubahan</button>
         <button id="resetAdmin" class="btn-ghost">Reset ke Default</button>
       </div>
     </section>
@@ -266,7 +292,7 @@
   </div>
 
   <script>
-    const ADMIN_PIN = "071184"; // Ganti PIN sesuai kebutuhan
+    const ADMIN_PIN = "071184"; // PIN Admin
     const STORAGE_KEY = "portal_dkp_admin_v4";
     const PIN_KEY = "portal_dkp_pins_v4";
 
@@ -274,6 +300,7 @@
       { id: "laporan-patroli-dkp-bc", name: "LAPORAN PATROLI DKP BC", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Input dan rekap laporan patroli DKP BC.", url: "https://www.appsheet.com/start/fc13614d-8f24-4f3e-ac5e-c73f19fe7e4b" },
       { id: "monitoring-outsider-dkp-bc", name: "Monitoring Outsider DKP BC", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Pemantauan outsider area DKP BC.", url: "https://www.appsheet.com/start/4bae678f-ea80-4ede-9bd4-4b4ba9563bc7" },
       { id: "p2h-motor-patroli-security", name: "P2H MOTOR PATROLI SECURITY", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Pemeriksaan harian motor patroli security.", url: "https://www.appsheet.com/start/bd68d626-9d21-422d-a3b8-a146e2677335" },
+      { id: "perisai-dkp-bc", name: "PERISAI (Patroli, Evaluasi, Rekam Inspeksi Seluruh Aset dan Insiden)", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Patroli, evaluasi, rekam inspeksi seluruh aset dan insiden.", url: "https://www.appsheet.com/start/a94bed8c-29ba-4a34-94fb-124c9ad9bbf6" },
       { id: "ba-kerusakan-barang-dkp", name: "BA Kerusakan Barang DKP - Sistem Pelaporan & Distribusi", type: "Apps Script", cat: "Inventaris & Barang", desc: "Pelaporan dan distribusi berita acara kerusakan.", url: "https://script.google.com/macros/s/AKfycbyLDGsQzW8HsbQOLLl8VaPr_26Ki6zy-oquanALbUD1Yh_9oJ101fzEZT4bplngGhAW/exec" },
       { id: "sap-dkp", name: "SAP DKP - Safety Accountability Program", type: "Apps Script", cat: "Safety & SAP", desc: "Akuntabilitas keselamatan kerja DKP.", url: "https://script.google.com/macros/s/AKfycbxNBc0SYo9QFlcG0aiA3COZCnOESYGOaJ25UgJGf6PvtorseJeZvTIcaejcw265-zY4/exec" },
       { id: "sistem-inventaris-barang-dkp", name: "Sistem Inventaris Barang DKP", type: "Apps Script", cat: "Inventaris & Barang", desc: "Pengelolaan dan pendataan inventaris barang.", url: "https://script.google.com/macros/s/AKfycbzGcEDlnVHv7rR7h7HCZJ24xvhW09T2v4kOOuT76N_zwA15d8TSICZ3QaD1XEiBoODq3g/exec" },
@@ -299,9 +326,12 @@
     }
 
     function applyBackground(bgSrc) {
-      const target = bgSrc || "assets/bg.jpg";
-      document.body.style.backgroundImage =
-        `linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.90)), url("${target}")`;
+      if (bgSrc) {
+        document.body.style.backgroundImage =
+          `linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.85)), url("${bgSrc}")`;
+      } else {
+        document.body.style.backgroundImage = "none";
+      }
     }
 
     function applyState() {
@@ -342,7 +372,7 @@
           canvas.height = Math.max(1, Math.round(img.height * scale));
           const ctx = canvas.getContext("2d");
           if (opts.mime === "image/jpeg") {
-            ctx.fillStyle = "#050608";
+            ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -399,7 +429,7 @@
         applyState();
         adminStatus.textContent = "Perubahan tersimpan di browser ini.";
       } catch (err) {
-        adminStatus.textContent = "Penyimpanan browser penuh. Simpan file ke assets/bg.jpg lalu Push via GitHub Desktop.";
+        adminStatus.textContent = "Penyimpanan browser penuh. Gunakan gambar lebih kecil.";
       }
     };
 
@@ -442,7 +472,7 @@
           </div>
           <h2>${a.name}</h2>
           <p>${a.desc}</p>
-          <a class="btn-3d-green" href="${a.url}" target="_blank" rel="noopener">Buka Aplikasi</a>
+          <a class="btn-3d-orange" href="${a.url}" target="_blank" rel="noopener">Buka Aplikasi</a>
         </article>
       `).join("") || `<p class="sub">Tidak ada aplikasi yang cocok.</p>`;
     }
