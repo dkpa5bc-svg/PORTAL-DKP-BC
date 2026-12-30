@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Portal Operasional PT DKP</title>
+  <title>Portal Operasional DKP BC</title>
   <style>
     :root {
       --bg-color: #050608;
-      --panel: rgba(12, 15, 20, 0.92);
-      --card: rgba(14, 18, 24, 0.94);
+      --panel: rgba(10, 13, 18, 0.92);
+      --card: rgba(12, 16, 22, 0.95);
       --text: #ffffff;
-      --muted: #cbd5e1;
-      --border: rgba(255, 255, 255, 0.16);
+      --muted: #d1d9e6;
+      --border: rgba(255, 255, 255, 0.18);
       --neon-green: #22ff66;
       --neon-green-dark: #0e8a38;
     }
@@ -23,17 +23,18 @@
       color: var(--text);
       background-color: var(--bg-color);
       background-image:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0.90)),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.90)),
         url("assets/bg.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
+      background-attachment: fixed;
     }
 
     /* Running Text */
     .ticker {
-      background: rgba(0, 0, 0, 0.9);
-      border-bottom: 1px solid rgba(34, 255, 102, 0.35);
+      background: rgba(0, 0, 0, 0.92);
+      border-bottom: 1px solid rgba(34, 255, 102, 0.4);
       overflow: hidden;
       white-space: nowrap;
       padding: 9px 0;
@@ -45,7 +46,7 @@
       font-size: 0.92rem;
       font-weight: 700;
       color: #ffffff;
-      text-shadow: 0 0 10px rgba(34, 255, 102, 0.45);
+      text-shadow: 0 0 10px rgba(34, 255, 102, 0.5);
     }
     .ticker:hover .ticker-track { animation-play-state: paused; }
     @keyframes marquee {
@@ -53,30 +54,30 @@
       100% { transform: translateX(-100%); }
     }
 
-    .wrap { max-width: 1220px; margin: 0 auto; padding: 24px 20px 56px; }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 24px 20px 56px; }
     header {
       display: flex; flex-wrap: wrap; gap: 16px;
       align-items: center; justify-content: space-between;
       background: var(--panel); border: 1px solid var(--border);
       border-radius: 18px; padding: 16px 20px; margin-bottom: 20px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.75);
     }
     .brand { display: flex; align-items: center; gap: 14px; }
     .brand-logo-wrap {
-      width: 58px; height: 58px; border-radius: 14px;
+      width: 60px; height: 60px; border-radius: 14px;
       background: linear-gradient(145deg, #1b222c, #080a0d);
-      border: 1px solid rgba(255,255,255,0.22);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,255,255,0.25);
+      border: 1px solid rgba(255,255,255,0.25);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.25);
       display: grid; place-items: center; overflow: hidden;
     }
-    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
-    h1 { margin: 0; font-size: 1.35rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.9); }
+    .brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 5px; }
+    h1 { margin: 0; font-size: 1.35rem; color: #ffffff; }
     .sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
 
     .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
     .clock-box {
       text-align: right;
-      background: #090c10;
+      background: #07090d;
       border: 1px solid var(--border);
       border-radius: 12px; padding: 9px 14px;
     }
@@ -89,7 +90,7 @@
       border: 1px solid var(--border); margin-bottom: 22px;
     }
     input, select {
-      background: #090c10; color: #ffffff;
+      background: #07090d; color: #ffffff;
       border: 1px solid var(--border); border-radius: 10px;
       padding: 10px 12px; font-size: 0.92rem; outline: none;
     }
@@ -97,81 +98,61 @@
 
     .btn-ghost {
       background: linear-gradient(180deg, #232a35, #11151b);
-      color: #ffffff; border: 1px solid rgba(255,255,255,0.25);
+      color: #ffffff; border: 1px solid rgba(255,255,255,0.28);
       border-radius: 10px; padding: 10px 14px; font-weight: 700;
       cursor: pointer; font-size: 0.88rem;
-      box-shadow: 0 4px 0 #050709, 0 8px 16px rgba(0,0,0,0.6);
+      box-shadow: 0 4px 0 #050709, 0 8px 16px rgba(0,0,0,0.65);
     }
     .btn-ghost:active { transform: translateY(3px); box-shadow: 0 1px 0 #050709; }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 18px;
     }
     .card {
-      background: linear-gradient(165deg, rgba(28, 34, 44, 0.95), rgba(6, 8, 11, 0.98));
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: linear-gradient(165deg, rgba(26, 32, 42, 0.95), rgba(5, 7, 10, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 18px; padding: 18px;
       display: flex; flex-direction: column; gap: 12px;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255,255,255,0.14);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255,255,255,0.14);
       transition: transform .18s ease, border-color .18s ease;
     }
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(34, 255, 102, 0.65);
-    }
+    .card:hover { transform: translateY(-4px); border-color: rgba(34, 255, 102, 0.7); }
 
     .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .badges { display: flex; gap: 6px; flex-wrap: wrap; }
     .badge {
       font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
-      background: rgba(255,255,255,0.12); color: #ffffff;
+      background: rgba(255,255,255,0.14); color: #ffffff;
     }
-    .badge.appsheet { background: rgba(34, 255, 102, 0.18); color: #86efac; }
-    .badge.appscript { background: rgba(56, 189, 248, 0.2); color: #bae6fd; }
+    .badge.appsheet { background: rgba(34, 255, 102, 0.2); color: #86efac; }
+    .badge.appscript { background: rgba(56, 189, 248, 0.22); color: #bae6fd; }
 
     .pin {
       background: transparent; border: none; color: #94a3b8;
       cursor: pointer; font-size: 1.15rem; padding: 0 2px;
     }
-    .pin.active { color: #facc15; text-shadow: 0 0 8px rgba(250,204,21,0.7); }
+    .pin.active { color: #facc15; text-shadow: 0 0 8px rgba(250,204,21,0.75); }
 
-    .app-icon-row {
-      display: flex; align-items: center; gap: 10px;
-    }
-    .sec-a5-badge {
+    /* Logo seragam di tiap kartu aplikasi */
+    .app-logo-box {
       position: relative;
-      width: 54px; height: 54px; flex: 0 0 54px;
-      border-radius: 14px;
+      width: 68px; height: 68px;
+      border-radius: 16px;
       background: linear-gradient(145deg, #27303f, #090c10);
-      border: 1px solid rgba(255,255,255,0.28);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,255,255,0.3);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.88), inset 0 1px 1px rgba(255,255,255,0.28);
       display: grid; place-items: center; overflow: hidden;
     }
-    .sec-a5-badge img { width: 100%; height: 100%; object-fit: cover; }
-    .sec-a5-tag {
-      position: absolute; bottom: 2px; right: 2px;
-      font-size: 0.62rem; font-weight: 900; line-height: 1;
-      padding: 2px 4px; border-radius: 5px;
-      background: #22ff66; color: #041308;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.8);
+    .app-logo-box img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+    .app-logo-fallback {
+      font-size: 0.9rem; font-weight: 900; color: var(--neon-green);
+      letter-spacing: 0.04em;
     }
-    .icon-3d {
-      width: 54px; height: 54px; flex: 0 0 54px;
-      border-radius: 14px;
-      background: linear-gradient(150deg, #1e293b, #070a0e);
-      border: 1px solid rgba(34,255,102,0.35);
-      box-shadow: 0 6px 14px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.22);
-      display: grid; place-items: center;
-    }
-    .icon-3d svg { width: 32px; height: 32px; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.9)); }
 
-    .card h2 {
-      margin: 0; font-size: 1.04rem; line-height: 1.35; color: #ffffff;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.85);
-    }
-    .card p { margin: 0; color: var(--muted); font-size: 0.87rem; line-height: 1.45; }
+    .card h2 { margin: 0; font-size: 1.03rem; line-height: 1.35; color: #ffffff; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
 
     /* Tombol Hijau Menyala 3D */
     .btn-3d-green {
@@ -181,11 +162,11 @@
       font-weight: 900; letter-spacing: 0.02em; font-size: 0.92rem;
       color: #031508;
       background: linear-gradient(180deg, #6dff9a 0%, #22ff66 48%, #13b846 100%);
-      border: 1px solid rgba(210, 255, 224, 0.75);
+      border: 1px solid rgba(210, 255, 224, 0.78);
       box-shadow:
         0 5px 0 var(--neon-green-dark),
         0 0 18px rgba(34, 255, 102, 0.65),
-        0 10px 22px rgba(0, 0, 0, 0.75);
+        0 10px 22px rgba(0, 0, 0, 0.78);
       transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
     }
     .btn-3d-green:hover {
@@ -197,12 +178,9 @@
     }
     .btn-3d-green:active {
       transform: translateY(4px);
-      box-shadow:
-        0 1px 0 var(--neon-green-dark),
-        0 0 12px rgba(34, 255, 102, 0.6);
+      box-shadow: 0 1px 0 var(--neon-green-dark), 0 0 12px rgba(34, 255, 102, 0.6);
     }
 
-    /* Panel Admin */
     .admin-panel {
       display: none; background: var(--panel);
       border: 1px solid rgba(34, 255, 102, 0.55);
@@ -215,22 +193,23 @@
     }
     .field label { display: block; font-size: 0.84rem; color: #ffffff; margin-bottom: 6px; }
     .field input[type="text"] { width: 100%; }
+    .status-msg { margin-top: 10px; font-size: 0.84rem; color: #86efac; min-height: 18px; }
   </style>
 </head>
 <body>
   <div class="ticker">
-    <div id="tickerText" class="ticker-track">Selamat datang di Portal Operasional PT DKP — Security A5 — Zona Waktu WITA</div>
+    <div id="tickerText" class="ticker-track">Selamat datang di Portal Operasional DKP BC — Security A5 — Zona Waktu WITA</div>
   </div>
 
   <div class="wrap">
     <header>
       <div class="brand">
         <div class="brand-logo-wrap">
-          <img id="headerLogo" src="assets/logo.png" alt="Logo Security A5" onerror="this.style.opacity='0.25'" />
+          <img id="headerLogo" src="assets/logo.png" alt="Logo DKP BC" onerror="this.style.display='none'" />
         </div>
         <div>
-          <h1>Portal Operasional PT DKP</h1>
-          <div class="sub">Pusat akses AppSheet &amp; Apps Script — Security A5</div>
+          <h1>Portal Operasional DKP BC</h1>
+          <div class="sub">Pusat akses AppSheet &amp; Apps Script (9 Aplikasi) — Security A5</div>
         </div>
       </div>
 
@@ -245,22 +224,23 @@
 
     <section id="adminPanel" class="admin-panel">
       <strong>Pengaturan Admin</strong>
-      <div class="sub">Ganti <code>ADMIN_PIN</code> sebelum publish. Jika upload background gagal karena ukuran file besar, kompres dulu atau taruh di <code>assets/bg.jpg</code> lalu Push via GitHub Desktop.</div>
+      <div class="sub">Logo PNG transparan dipertahankan agar tidak hitam. Untuk tampil di semua perangkat tanpa upload ulang, simpan juga ke <code>assets/logo.png</code> &amp; <code>assets/bg.jpg</code> lalu Push via GitHub Desktop.</div>
       <div class="admin-grid">
         <div class="field">
           <label>Teks Running Text</label>
           <input id="tickerInput" type="text" placeholder="Tulis pengumuman berjalan..." />
         </div>
         <div class="field">
-          <label>Upload Logo Security A5 (PNG/JPG)</label>
+          <label>Upload Logo Aplikasi (PNG/JPG)</label>
           <input id="logoUpload" type="file" accept="image/*" />
         </div>
         <div class="field">
-          <label>Upload Background (JPG/PNG, maks ~2 MB)</label>
+          <label>Upload Background (JPG/PNG)</label>
           <input id="bgUpload" type="file" accept="image/*" />
         </div>
       </div>
-      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+      <div id="adminStatus" class="status-msg"></div>
+      <div style="display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;">
         <button id="saveAdmin" class="btn-3d-green" style="margin-top:0; padding:10px 18px;">Simpan Perubahan</button>
         <button id="resetAdmin" class="btn-ghost">Reset ke Default</button>
       </div>
@@ -287,27 +267,19 @@
 
   <script>
     const ADMIN_PIN = "1234"; // Ganti PIN sesuai kebutuhan
-    const STORAGE_KEY = "portal_dkp_admin_v2";
-    const PIN_KEY = "portal_dkp_pins_v2";
-
-    const ICONS_3D = {
-      shield: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 2L4 5.5V11.5C4 16.8 7.4 21.5 12 22.8C16.6 21.5 20 16.8 20 11.5V5.5L12 2Z" fill="#22ff66" fill-opacity="0.25" stroke="#22ff66" stroke-width="2"/><path d="M9 12L11 14L15.5 9.5" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      radar: `<svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#38bdf8" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="#22ff66" stroke-width="2"/><path d="M12 12L18.5 5.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/></svg>`,
-      moto: `<svg viewBox="0 0 24 24" fill="none"><circle cx="6.5" cy="16.5" r="3" stroke="#22ff66" stroke-width="2"/><circle cx="17.5" cy="16.5" r="3" stroke="#22ff66" stroke-width="2"/><path d="M9.5 16.5H14.5M12 16.5L14 10H17.5M6 10H10.5L12 13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-      box: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L3.5 7.5V16.5L12 21L20.5 16.5V7.5L12 3Z" fill="#38bdf8" fill-opacity="0.2" stroke="#7dd3fc" stroke-width="2"/><path d="M3.5 7.5L12 12L20.5 7.5M12 12V21" stroke="#ffffff" stroke-width="1.8"/></svg>`,
-      safety: `<svg viewBox="0 0 24 24" fill="none"><path d="M12 3L2.8 19.5H21.2L12 3Z" fill="#facc15" fill-opacity="0.22" stroke="#facc15" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5V14M12 17H12.01" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round"/></svg>`,
-      chart: `<svg viewBox="0 0 24 24" fill="none"><rect x="4" y="12" width="3.5" height="8" rx="1" fill="#22ff66"/><rect x="10.25" y="7" width="3.5" height="13" rx="1" fill="#38bdf8"/><rect x="16.5" y="4" width="3.5" height="16" rx="1" fill="#ffffff"/></svg>`
-    };
+    const STORAGE_KEY = "portal_dkp_admin_v4";
+    const PIN_KEY = "portal_dkp_pins_v4";
 
     const APPS = [
-      { id: "patroli-dkp-bc", name: "Laporan Patroli DKP-BC", type: "AppSheet", cat: "Patroli & Keamanan", icon: "shield", desc: "Input dan rekap laporan patroli DKP-BC.", url: "https://www.appsheet.com/start/fc13614d-8f24-4f3e-ac5e-c73f19fe7e4b" },
-      { id: "monitoring-outsider-app", name: "Monitoring Outsider", type: "AppSheet", cat: "Patroli & Keamanan", icon: "radar", desc: "Pencatatan dan pemantauan outsider.", url: "https://www.appsheet.com/start/4bae678f-ea80-4ede-9bd4-4b4ba9563bc7" },
-      { id: "p2h-motor-patroli", name: "P2H Motor Patroli Security", type: "AppSheet", cat: "Patroli & Keamanan", icon: "moto", desc: "Pemeriksaan harian motor patroli security.", url: "https://www.appsheet.com/start/bd68d626-9d21-422d-a3b8-a146e2677335" },
-      { id: "ba-kerusakan-barang", name: "BA Kerusakan Barang - Sistem Pelaporan & Distribusi", type: "Apps Script", cat: "Inventaris & Barang", icon: "box", desc: "Pelaporan dan distribusi berita acara kerusakan.", url: "https://script.google.com/macros/s/AKfycbyLDGsQzW8HsbQOLLl8VaPr_26Ki6zy-oquanALbUD1Yh_9oJ101fzEZT4bplngGhAW/exec" },
-      { id: "sap-dkp", name: "SAP DKP - Safety Accountability Program", type: "Apps Script", cat: "Safety & SAP", icon: "safety", desc: "Akuntabilitas keselamatan kerja PT DKP.", url: "https://script.google.com/macros/s/AKfycbxNBc0SYo9QFlcG0aiA3COZCnOESYGOaJ25UgJGf6PvtorseJeZvTIcaejcw265-zY4/exec" },
-      { id: "inventaris-barang-dkp", name: "Sistem Inventaris Barang - PT DKP", type: "Apps Script", cat: "Inventaris & Barang", icon: "box", desc: "Pengelolaan dan pendataan inventaris barang.", url: "https://script.google.com/macros/s/AKfycbzGcEDlnVHv7rR7h7HCZJ24xvhW09T2v4kOOuT76N_zwA15d8TSICZ3QaD1XEiBoODq3g/exec" },
-      { id: "dashboard-monitoring-outsider", name: "Dashboard Monitoring Outsider", type: "Apps Script", cat: "Dashboard Monitoring", icon: "chart", desc: "Rekapitulasi monitoring outsider.", url: "https://script.google.com/macros/s/AKfycbwNyBIzoGtnd-ISF0kPhAKeiw8ob9naBiegFsN0dN6p50L9hYqQguTHBd71aOgrQ0AF/exec" },
-      { id: "dashboard-patroli-harian", name: "Dashboard Patroli Harian Anggota DKP BC", type: "Apps Script", cat: "Dashboard Monitoring", icon: "chart", desc: "Rekap patroli harian anggota DKP BC.", url: "https://script.google.com/macros/s/AKfycbxlTMFfeCFfaNZdVeVizCvM5ZD19z7fe61J31TQDgBU71YfVLRzTSimCxa1NaHQI2M0qA/exec" }
+      { id: "laporan-patroli-dkp-bc", name: "LAPORAN PATROLI DKP BC", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Input dan rekap laporan patroli DKP BC.", url: "https://www.appsheet.com/start/fc13614d-8f24-4f3e-ac5e-c73f19fe7e4b" },
+      { id: "monitoring-outsider-dkp-bc", name: "Monitoring Outsider DKP BC", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Pemantauan outsider area DKP BC.", url: "https://www.appsheet.com/start/4bae678f-ea80-4ede-9bd4-4b4ba9563bc7" },
+      { id: "p2h-motor-patroli-security", name: "P2H MOTOR PATROLI SECURITY", type: "AppSheet", cat: "Patroli & Keamanan", desc: "Pemeriksaan harian motor patroli security.", url: "https://www.appsheet.com/start/bd68d626-9d21-422d-a3b8-a146e2677335" },
+      { id: "ba-kerusakan-barang-dkp", name: "BA Kerusakan Barang DKP - Sistem Pelaporan & Distribusi", type: "Apps Script", cat: "Inventaris & Barang", desc: "Pelaporan dan distribusi berita acara kerusakan.", url: "https://script.google.com/macros/s/AKfycbyLDGsQzW8HsbQOLLl8VaPr_26Ki6zy-oquanALbUD1Yh_9oJ101fzEZT4bplngGhAW/exec" },
+      { id: "sap-dkp", name: "SAP DKP - Safety Accountability Program", type: "Apps Script", cat: "Safety & SAP", desc: "Akuntabilitas keselamatan kerja DKP.", url: "https://script.google.com/macros/s/AKfycbxNBc0SYo9QFlcG0aiA3COZCnOESYGOaJ25UgJGf6PvtorseJeZvTIcaejcw265-zY4/exec" },
+      { id: "sistem-inventaris-barang-dkp", name: "Sistem Inventaris Barang DKP", type: "Apps Script", cat: "Inventaris & Barang", desc: "Pengelolaan dan pendataan inventaris barang.", url: "https://script.google.com/macros/s/AKfycbzGcEDlnVHv7rR7h7HCZJ24xvhW09T2v4kOOuT76N_zwA15d8TSICZ3QaD1XEiBoODq3g/exec" },
+      { id: "ga-monitoring-dkp-bc", name: "GA Monitoring DKP BC", type: "Apps Script", cat: "Dashboard Monitoring", desc: "Monitoring General Affairs DKP BC.", url: "https://script.google.com/macros/s/AKfycbxfLqQDttAzsP_AkJ_4rulxpkjOe2Fha3f82YxDMEZqHuQ8Pm5WMMxPHCwbzenXEG5G/exec" },
+      { id: "dashboard-monitoring-outsider", name: "Dashboard Monitoring Outsider", type: "Apps Script", cat: "Dashboard Monitoring", desc: "Rekapitulasi dashboard monitoring outsider.", url: "https://script.google.com/macros/s/AKfycbwNyBIzoGtnd-ISF0kPhAKeiw8ob9naBiegFsN0dN6p50L9hYqQguTHBd71aOgrQ0AF/exec" },
+      { id: "dashboard-patroli-harian-dkp-bc", name: "Dashboard Patroli Harian Anggota DKP BC", type: "Apps Script", cat: "Dashboard Monitoring", desc: "Rekap patroli harian anggota DKP BC.", url: "https://script.google.com/macros/s/AKfycbxlTMFfeCFfaNZdVeVizCvM5ZD19z7fe61J31TQDgBU71YfVLRzTSimCxa1NaHQI2M0qA/exec" }
     ];
 
     const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
@@ -317,6 +289,7 @@
     const tickerInput = document.getElementById("tickerInput");
     const headerLogo = document.getElementById("headerLogo");
     const adminPanel = document.getElementById("adminPanel");
+    const adminStatus = document.getElementById("adminStatus");
 
     let pendingLogo = state.logoData || "";
     let pendingBg = state.bgData || "";
@@ -328,16 +301,16 @@
     function applyBackground(bgSrc) {
       const target = bgSrc || "assets/bg.jpg";
       document.body.style.backgroundImage =
-        `linear-gradient(180deg, rgba(0, 0, 0, 0.80), rgba(0, 0, 0, 0.90)), url("${target}")`;
+        `linear-gradient(180deg, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0.90)), url("${target}")`;
     }
 
     function applyState() {
-      const text = state.ticker || "Selamat datang di Portal Operasional PT DKP — Security A5 — Zona Waktu WITA";
+      const text = state.ticker || "Selamat datang di Portal Operasional DKP BC — Security A5 — Zona Waktu WITA";
       tickerText.textContent = text;
       tickerInput.value = text;
 
       headerLogo.src = getActiveLogoSrc();
-      headerLogo.style.opacity = "1";
+      headerLogo.style.display = "block";
       applyBackground(state.bgData);
       renderApps();
     }
@@ -357,14 +330,26 @@
       document.getElementById("clockTime").textContent = `${timeStr} WITA`;
     }
 
-    function readFileAsDataUrl(file, cb) {
+    function processImageFile(file, opts, cb) {
       if (!file) return;
-      if (file.size > 2.2 * 1024 * 1024) {
-        alert("Ukuran gambar terlalu besar untuk disimpan di browser (maks ~2 MB). Kompres dulu atau upload ke assets/bg.jpg di GitHub.");
-        return;
-      }
       const reader = new FileReader();
-      reader.onload = () => cb(reader.result);
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, opts.maxWidth / img.width);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          if (opts.mime === "image/jpeg") {
+            ctx.fillStyle = "#050608";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          }
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          cb(canvas.toDataURL(opts.mime, opts.quality));
+        };
+        img.src = reader.result;
+      };
       reader.readAsDataURL(file);
     }
 
@@ -376,21 +361,35 @@
     };
 
     document.getElementById("logoUpload").onchange = (e) => {
-      readFileAsDataUrl(e.target.files[0], (data) => {
+      const file = e.target.files[0];
+      const isPng = file && file.type === "image/png";
+      processImageFile(file, {
+        maxWidth: 320,
+        mime: isPng ? "image/png" : "image/jpeg",
+        quality: 0.88
+      }, (data) => {
         pendingLogo = data;
         headerLogo.src = data;
+        headerLogo.style.display = "block";
+        adminStatus.textContent = "Logo siap disimpan.";
       });
     };
+
     document.getElementById("bgUpload").onchange = (e) => {
-      readFileAsDataUrl(e.target.files[0], (data) => {
+      processImageFile(e.target.files[0], {
+        maxWidth: 1440,
+        mime: "image/jpeg",
+        quality: 0.72
+      }, (data) => {
         pendingBg = data;
         applyBackground(data);
+        adminStatus.textContent = "Background siap disimpan.";
       });
     };
 
     document.getElementById("saveAdmin").onclick = () => {
       const nextState = {
-        ticker: tickerInput.value.trim() || "Portal Operasional PT DKP — Security A5",
+        ticker: tickerInput.value.trim() || "Portal Operasional DKP BC — Security A5",
         logoData: pendingLogo || state.logoData || "",
         bgData: pendingBg || state.bgData || ""
       };
@@ -398,9 +397,9 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
         Object.assign(state, nextState);
         applyState();
-        alert("Perubahan disimpan.");
+        adminStatus.textContent = "Perubahan tersimpan di browser ini.";
       } catch (err) {
-        alert("Gagal menyimpan ke browser (kuota penuh). Gunakan file assets/bg.jpg via GitHub Desktop.");
+        adminStatus.textContent = "Penyimpanan browser penuh. Simpan file ke assets/bg.jpg lalu Push via GitHub Desktop.";
       }
     };
 
@@ -437,14 +436,9 @@
             </div>
             <button class="pin ${pins.has(a.id) ? "active" : ""}" data-pin="${a.id}" title="Sematkan favorit">★</button>
           </div>
-          <div class="app-icon-row">
-            <div class="sec-a5-badge" title="Logo Security A5">
-              <img src="${logoSrc}" alt="Security A5" onerror="this.style.display='none'" />
-              <span class="sec-a5-tag">A5</span>
-            </div>
-            <div class="icon-3d" title="Ikon 3D ${a.name}">
-              ${ICONS_3D[a.icon] || ICONS_3D.shield}
-            </div>
+          <div class="app-logo-box" title="Logo Aplikasi">
+            <img src="${logoSrc}" alt="Logo ${a.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';" />
+            <span class="app-logo-fallback" style="display:none;">A5</span>
           </div>
           <h2>${a.name}</h2>
           <p>${a.desc}</p>
