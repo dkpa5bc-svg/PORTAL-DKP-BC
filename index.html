@@ -86,6 +86,19 @@
     .clock-time { font-size: 1.02rem; font-weight: 800; color: #fb923c; font-variant-numeric: tabular-nums; }
     .clock-date { font-size: 0.76rem; color: var(--muted); }
 
+    .btn-ghost {
+      background: linear-gradient(180deg, #252c38, #11151d);
+      color: var(--text); border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 9px; padding: 8px 13px; font-weight: 700;
+      cursor: pointer; font-size: 0.82rem;
+      box-shadow: 0 3px 0 #05070a;
+    }
+    .btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #05070a; }
+    .btn-ghost.audio-on {
+      border-color: rgba(249, 115, 22, 0.85);
+      box-shadow: 0 3px 0 #05070a, 0 0 12px rgba(249, 115, 22, 0.45);
+    }
+
     .controls {
       display: flex; flex-wrap: wrap; gap: 8px;
       background: var(--panel); padding: 12px; border-radius: 14px;
@@ -99,15 +112,6 @@
     }
     input:focus, select:focus { border-color: #f97316; background: #0d121a; }
     input[type="search"] { flex: 1 1 200px; }
-
-    .btn-ghost {
-      background: linear-gradient(180deg, #252c38, #11151d);
-      color: var(--text); border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 9px; padding: 8px 13px; font-weight: 700;
-      cursor: pointer; font-size: 0.82rem;
-      box-shadow: 0 3px 0 #05070a;
-    }
-    .btn-ghost:active { transform: translateY(2px); box-shadow: 0 1px 0 #05070a; }
 
     .grid {
       display: grid;
@@ -250,12 +254,12 @@
           <div id="clockTime" class="clock-time">--:--:-- WITA</div>
           <div id="clockDate" class="clock-date">Memuat tanggal...</div>
         </div>
-        <button id="toggleAudio" class="btn-ghost" type="button">🔇 Mars DKP: Off</button>
+        <button id="toggleAudio" class="btn-ghost audio-on" type="button">🔊 Mars DKP: On</button>
         <button id="toggleAdmin" class="btn-ghost" type="button">Mode Admin</button>
       </div>
     </header>
 
-    <audio id="marsAudio" src="mars dkp.wav" loop preload="auto"></audio>
+    <audio id="marsAudio" src="mars dkp.wav" autoplay loop preload="auto"></audio>
 
     <section id="adminPanel" class="admin-panel">
       <strong>Pengaturan Admin</strong>
@@ -495,45 +499,57 @@
     typeFilter.onchange = renderApps;
     cat.onchange = renderApps;
 
-    // Audio Mars DKP
+    // Audio Mars DKP — default On / Autoplay, pengguna bisa Off-kan
     const marsAudio = document.getElementById("marsAudio");
     const toggleAudio = document.getElementById("toggleAudio");
-    let isPlaying = false;
     let userMuted = false;
+    let waitingGesture = false;
 
     function syncAudioLabel() {
-      toggleAudio.textContent = isPlaying ? "🔊 Mars DKP: On" : "🔇 Mars DKP: Off";
+      if (userMuted) {
+        toggleAudio.textContent = "🔇 Mars DKP: Off";
+        toggleAudio.classList.remove("audio-on");
+      } else if (waitingGesture) {
+        toggleAudio.textContent = "🔊 Mars DKP: On (Tap)";
+        toggleAudio.classList.add("audio-on");
+      } else {
+        toggleAudio.textContent = "🔊 Mars DKP: On";
+        toggleAudio.classList.add("audio-on");
+      }
     }
 
-    async function tryPlayMars() {
+    async function tryAutoPlayMars() {
       if (userMuted) return;
       try {
         await marsAudio.play();
-        isPlaying = true;
+        waitingGesture = false;
         syncAudioLabel();
       } catch (err) {
-        isPlaying = false;
+        waitingGesture = true;
         syncAudioLabel();
       }
     }
 
     toggleAudio.addEventListener("click", async (e) => {
       e.stopPropagation();
-      if (isPlaying) {
+      if (!marsAudio.paused) {
         marsAudio.pause();
-        isPlaying = false;
         userMuted = true;
+        waitingGesture = false;
         syncAudioLabel();
       } else {
         userMuted = false;
-        await tryPlayMars();
+        await tryAutoPlayMars();
       }
     });
 
-    window.addEventListener("load", tryPlayMars);
-    document.addEventListener("pointerdown", () => {
-      if (!isPlaying && !userMuted) tryPlayMars();
-    }, { once: true });
+    window.addEventListener("DOMContentLoaded", tryAutoPlayMars);
+    window.addEventListener("load", tryAutoPlayMars);
+    ["pointerdown", "keydown", "touchstart"].forEach((evt) => {
+      document.addEventListener(evt, () => {
+        if (!userMuted && marsAudio.paused) tryAutoPlayMars();
+      }, { passive: true });
+    });
 
     applyState();
     updateWitaClock();
