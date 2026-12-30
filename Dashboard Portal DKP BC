@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portal Operasional PT DKP</title>
+  <style>
+    :root {
+      --bg-image: url("assets/bg.jpg");
+      --overlay: rgba(8, 15, 29, 0.80);
+      --panel: rgba(15, 25, 44, 0.90);
+      --card: rgba(20, 33, 58, 0.93);
+      --text: #e6eefc;
+      --muted: #9fb0cf;
+      --accent: #38bdf8;
+      --appsheet: #22c55e;
+      --appscript: #38bdf8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(var(--overlay), var(--overlay)),
+        var(--bg-image),
+        radial-gradient(circle at top right, #1b355e, #09101d 60%);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Running Text */
+    .ticker {
+      background: rgba(2, 132, 199, 0.28);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 9px 0;
+    }
+    .ticker-track {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 24s linear infinite;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+    .ticker:hover .ticker-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 20px 56px; }
+    header {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      align-items: center; justify-content: space-between;
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px 20px; margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img {
+      width: 54px; height: 54px; object-fit: contain;
+      border-radius: 12px; background: rgba(255,255,255,0.08); padding: 6px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-top: 3px; }
+
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .clock-box {
+      text-align: right;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 14px;
+    }
+    .clock-time { font-size: 1.15rem; font-weight: 800; color: #7dd3fc; font-variant-numeric: tabular-nums; }
+    .clock-date { font-size: 0.82rem; color: var(--muted); }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px;
+      background: var(--panel); padding: 14px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 20px;
+      backdrop-filter: blur(8px);
+    }
+    input, select {
+      background: var(--card); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-size: 0.92rem; outline: none;
+    }
+    input[type="search"] { flex: 1 1 240px; }
+
+    .btn {
+      background: var(--accent); color: #061322; border: none;
+      border-radius: 10px; padding: 10px 14px; font-weight: 700;
+      cursor: pointer; text-decoration: none; font-size: 0.88rem;
+      transition: filter .15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn.ghost {
+      background: rgba(255,255,255,0.08); color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform .15s ease, border-color .15s ease;
+      backdrop-filter: blur(6px);
+    }
+    .card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,0.48); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      font-size: 0.72rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(255,255,255,0.09); color: var(--text);
+    }
+    .badge.appsheet { background: rgba(34,197,94,0.18); color: #86efac; }
+    .badge.appscript { background: rgba(56,189,248,0.18); color: #7dd3fc; }
+    .pin {
+      background: transparent; border: none; color: var(--muted);
+      cursor: pointer; font-size: 1.15rem; padding: 0 2px; line-height: 1;
+    }
+    .pin.active { color: #facc15; }
+    .card h2 { margin: 0; font-size: 1.02rem; line-height: 1.35; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.86rem; line-height: 1.45; }
+    .actions { margin-top: auto; display: flex; gap: 8px; padding-top: 8px; }
+    .actions .btn { flex: 1; text-align: center; }
+
+    /* Panel Admin */
+    .admin-panel {
+      display: none; background: var(--panel);
+      border: 1px solid rgba(56,189,248,0.45);
+      border-radius: 16px; padding: 18px; margin-bottom: 22px;
+    }
+    .admin-panel.open { display: block; }
+    .admin-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px; margin-top: 12px;
+    }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    .field input[type="text"] { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="ticker">
+    <div id="tickerText" class="ticker-track">Selamat datang di Portal Operasional PT DKP — Zona Waktu WITA (Paringin)</div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img id="logoImg" src="assets/logo.png" alt="Logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>Portal Operasional PT DKP</h1>
+          <div class="sub">Pusat akses AppSheet &amp; Apps Script dalam satu tampilan</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div class="clock-box">
+          <div id="clockTime" class="clock-time">--:--:-- WITA</div>
+          <div id="clockDate" class="clock-date">Memuat tanggal...</div>
+        </div>
+        <button id="toggleAdmin" class="btn ghost">Mode Admin</button>
+      </div>
+    </header>
+
+    <section id="adminPanel" class="admin-panel">
+      <strong>Pengaturan Admin (Tersimpan di Browser Ini)</strong>
+      <div class="sub">Ganti <code>ADMIN_PIN</code> di kode sebelum publish. Untuk menampilkan logo &amp; background ke semua perangkat, taruh di folder <code>assets/</code> lalu Push via GitHub Desktop.</div>
+      <div class="admin-grid">
+        <div class="field">
+          <label>Teks Running Text</label>
+          <input id="tickerInput" type="text" placeholder="Tulis pengumuman berjalan..." />
+        </div>
+        <div class="field">
+          <label>Upload Logo (PNG/JPG)</label>
+          <input id="logoUpload" type="file" accept="image/*" />
+        </div>
+        <div class="field">
+          <label>Upload Background (JPG/PNG)</label>
+          <input id="bgUpload" type="file" accept="image/*" />
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button id="saveAdmin" class="btn">Simpan Perubahan</button>
+        <button id="resetAdmin" class="btn ghost">Reset ke Default</button>
+      </div>
+    </section>
+
+    <section class="controls">
+      <input id="q" type="search" placeholder="Cari aplikasi, kategori, atau jenis..." />
+      <select id="typeFilter">
+        <option value="ALL">Semua Platform</option>
+        <option value="AppSheet">AppSheet</option>
+        <option value="Apps Script">Apps Script</option>
+      </select>
+      <select id="cat">
+        <option value="ALL">Semua Kategori</option>
+        <option value="Patroli & Keamanan">Patroli &amp; Keamanan</option>
+        <option value="Dashboard Monitoring">Dashboard Monitoring</option>
+        <option value="Inventaris & Barang">Inventaris &amp; Barang</option>
+        <option value="Safety & SAP">Safety &amp; SAP</option>
+      </select>
+    </section>
+
+    <section id="grid" class="grid"></section>
+  </div>
+
+  <script>
+    const ADMIN_PIN = "1234"; // Ganti PIN sesuai kebutuhan sebelum push ke GitHub
+    const STORAGE_KEY = "portal_dkp_admin_v1";
+    const PIN_KEY = "portal_dkp_pins_v1";
+
+    const APPS = [
+      {
+        id: "patroli-dkp-bc",
+        name: "Laporan Patroli DKP-BC",
+        type: "AppSheet",
+        cat: "Patroli & Keamanan",
+        desc: "Input dan rekap laporan patroli DKP-BC berbasis AppSheet.",
+        url: "https://www.appsheet.com/start/fc13614d-8f24-4f3e-ac5e-c73f19fe7e4b"
+      },
+      {
+        id: "monitoring-outsider-app",
+        name: "Monitoring Outsider",
+        type: "AppSheet",
+        cat: "Patroli & Keamanan",
+        desc: "Aplikasi pencatatan dan pemantauan outsider berbasis AppSheet.",
+        url: "https://www.appsheet.com/start/4bae678f-ea80-4ede-9bd4-4b4ba9563bc7"
+      },
+      {
+        id: "p2h-motor-patroli",
+        name: "P2H Motor Patroli Security",
+        type: "AppSheet",
+        cat: "Patroli & Keamanan",
+        desc: "Pemeriksaan harian (P2H) kendaraan motor patroli security.",
+        url: "https://www.appsheet.com/start/bd68d626-9d21-422d-a3b8-a146e2677335"
+      },
+      {
+        id: "ba-kerusakan-barang",
+        name: "BA Kerusakan Barang - Sistem Pelaporan & Distribusi",
+        type: "Apps Script",
+        cat: "Inventaris & Barang",
+        desc: "Sistem pelaporan dan distribusi berita acara kerusakan barang.",
+        url: "https://script.google.com/macros/s/AKfycbyLDGsQzW8HsbQOLLl8VaPr_26Ki6zy-oquanALbUD1Yh_9oJ101fzEZT4bplngGhAW/exec"
+      },
+      {
+        id: "sap-dkp",
+        name: "SAP DKP - Safety Accountability Program",
+        type: "Apps Script",
+        cat: "Safety & SAP",
+        desc: "Program akuntabilitas keselamatan kerja (SAP) PT DKP.",
+        url: "https://script.google.com/macros/s/AKfycbxNBc0SYo9QFlcG0aiA3COZCnOESYGOaJ25UgJGf6PvtorseJeZvTIcaejcw265-zY4/exec"
+      },
+      {
+        id: "inventaris-barang-dkp",
+        name: "Sistem Inventaris Barang - PT DKP",
+        type: "Apps Script",
+        cat: "Inventaris & Barang",
+        desc: "Pengelolaan dan pendataan inventaris barang PT DKP.",
+        url: "https://script.google.com/macros/s/AKfycbzGcEDlnVHv7rR7h7HCZJ24xvhW09T2v4kOOuT76N_zwA15d8TSICZ3QaD1XEiBoODq3g/exec"
+      },
+      {
+        id: "dashboard-monitoring-outsider",
+        name: "Dashboard Monitoring Outsider",
+        type: "Apps Script",
+        cat: "Dashboard Monitoring",
+        desc: "Tampilan dashboard rekapitulasi monitoring outsider.",
+        url: "https://script.google.com/macros/s/AKfycbwNyBIzoGtnd-ISF0kPhAKeiw8ob9naBiegFsN0dN6p50L9hYqQguTHBd71aOgrQ0AF/exec"
+      },
+      {
+        id: "dashboard-patroli-harian",
+        name: "Dashboard Patroli Harian Anggota DKP BC",
+        type: "Apps Script",
+        cat: "Dashboard Monitoring",
+        desc: "Tampilan dashboard rekap patroli harian anggota DKP BC.",
+        url: "https://script.google.com/macros/s/AKfycbxlTMFfeCFfaNZdVeVizCvM5ZD19z7fe61J31TQDgBU71YfVLRzTSimCxa1NaHQI2M0qA/exec"
+      }
+    ];
+
+    const state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const pins = new Set(JSON.parse(localStorage.getItem(PIN_KEY) || "[]"));
+
+    const tickerText = document.getElementById("tickerText");
+    const tickerInput = document.getElementById("tickerInput");
+    const logoImg = document.getElementById("logoImg");
+    const adminPanel = document.getElementById("adminPanel");
+
+    let pendingLogo = state.logoData || "";
+    let pendingBg = state.bgData || "";
+
+    function applyState() {
+      const text = state.ticker || "Selamat datang di Portal Operasional PT DKP — Zona Waktu WITA (Paringin)";
+      tickerText.textContent = text;
+      tickerInput.value = text;
+
+      if (state.logoData) {
+        logoImg.src = state.logoData;
+        logoImg.style.display = "block";
+      }
+      if (state.bgData) {
+        document.documentElement.style.setProperty("--bg-image", `url("${state.bgData}")`);
+      }
+    }
+
+    function updateWitaClock() {
+      const now = new Date();
+      const dateStr = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Makassar",
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      }).format(now);
+
+      const timeStr = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Makassar",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(now).replace(/\./g, ":");
+
+      document.getElementById("clockDate").textContent = dateStr;
+      document.getElementById("clockTime").textContent = `${timeStr} WITA`;
+    }
+
+    function readFileAsDataUrl(file, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => cb(reader.result);
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("toggleAdmin").onclick = () => {
+      if (adminPanel.classList.contains("open")) {
+        adminPanel.classList.remove("open");
+        return;
+      }
+      const pin = prompt("Masukkan PIN Admin:");
+      if (pin === ADMIN_PIN) {
+        adminPanel.classList.add("open");
+      } else if (pin !== null) {
+        alert("PIN salah.");
+      }
+    };
+
+    document.getElementById("logoUpload").onchange = (e) => {
+      readFileAsDataUrl(e.target.files[0], (data) => { pendingLogo = data; });
+    };
+    document.getElementById("bgUpload").onchange = (e) => {
+      readFileAsDataUrl(e.target.files[0], (data) => { pendingBg = data; });
+    };
+
+    document.getElementById("saveAdmin").onclick = () => {
+      state.ticker = tickerInput.value.trim() || "Portal Operasional PT DKP";
+      if (pendingLogo) state.logoData = pendingLogo;
+      if (pendingBg) state.bgData = pendingBg;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      applyState();
+      alert("Perubahan disimpan di browser ini.");
+    };
+
+    document.getElementById("resetAdmin").onclick = () => {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    };
+
+    const q = document.getElementById("q");
+    const typeFilter = document.getElementById("typeFilter");
+    const cat = document.getElementById("cat");
+    const grid = document.getElementById("grid");
+
+    function renderApps() {
+      const term = q.value.trim().toLowerCase();
+      const selType = typeFilter.value;
+      const selCat = cat.value;
+
+      const items = APPS
+        .filter(a =>
+          (selType === "ALL" || a.type === selType) &&
+          (selCat === "ALL" || a.cat === selCat) &&
+          (!term || `${a.name} ${a.type} ${a.cat} ${a.desc}`.toLowerCase().includes(term))
+        )
+        .sort((a, b) => (pins.has(b.id) - pins.has(a.id)) || a.name.localeCompare(b.name));
+
+      grid.innerHTML = items.map(a => `
+        <article class="card">
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge ${a.type === "AppSheet" ? "appsheet" : "appscript"}">${a.type}</span>
+              <span class="badge">${a.cat}</span>
+            </div>
+            <button class="pin ${pins.has(a.id) ? "active" : ""}" data-pin="${a.id}" title="Sematkan favorit">★</button>
+          </div>
+          <h2>${a.name}</h2>
+          <p>${a.desc}</p>
+          <div class="actions">
+            <a class="btn" href="${a.url}" target="_blank" rel="noopener">Buka Aplikasi</a>
+          </div>
+        </article>
+      `).join("") || `<p class="sub">Tidak ada aplikasi yang cocok dengan pencarian.</p>`;
+    }
+
+    grid.addEventListener("click", (e) => {
+      const pinId = e.target.dataset.pin;
+      if (!pinId) return;
+      pins.has(pinId) ? pins.delete(pinId) : pins.add(pinId);
+      localStorage.setItem(PIN_KEY, JSON.stringify([...pins]));
+      renderApps();
+    });
+
+    q.oninput = renderApps;
+    typeFilter.onchange = renderApps;
+    cat.onchange = renderApps;
+
+    applyState();
+    updateWitaClock();
+    setInterval(updateWitaClock, 1000);
+    renderApps();
+  </script>
+</body>
+</html>
