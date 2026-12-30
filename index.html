@@ -250,9 +250,12 @@
           <div id="clockTime" class="clock-time">--:--:-- WITA</div>
           <div id="clockDate" class="clock-date">Memuat tanggal...</div>
         </div>
-        <button id="toggleAdmin" class="btn-ghost">Mode Admin</button>
+        <button id="toggleAudio" class="btn-ghost" type="button">🔇 Mars DKP: Off</button>
+        <button id="toggleAdmin" class="btn-ghost" type="button">Mode Admin</button>
       </div>
     </header>
+
+    <audio id="marsAudio" src="mars dkp.wav" loop preload="auto"></audio>
 
     <section id="adminPanel" class="admin-panel">
       <strong>Pengaturan Admin</strong>
@@ -432,7 +435,7 @@
         applyState();
         adminStatus.textContent = "Perubahan tersimpan di browser ini.";
       } catch (err) {
-        adminStatus.textContent = "Penyimpanan browser penuh. Gunakan gambar lebih kecil.";
+        adminStatus.textContent = "Penyimpanan browser penuh. Simpan file ke assets/bg.jpg lalu Push via GitHub Desktop.";
       }
     };
 
@@ -491,6 +494,46 @@
     q.oninput = renderApps;
     typeFilter.onchange = renderApps;
     cat.onchange = renderApps;
+
+    // Audio Mars DKP
+    const marsAudio = document.getElementById("marsAudio");
+    const toggleAudio = document.getElementById("toggleAudio");
+    let isPlaying = false;
+    let userMuted = false;
+
+    function syncAudioLabel() {
+      toggleAudio.textContent = isPlaying ? "🔊 Mars DKP: On" : "🔇 Mars DKP: Off";
+    }
+
+    async function tryPlayMars() {
+      if (userMuted) return;
+      try {
+        await marsAudio.play();
+        isPlaying = true;
+        syncAudioLabel();
+      } catch (err) {
+        isPlaying = false;
+        syncAudioLabel();
+      }
+    }
+
+    toggleAudio.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      if (isPlaying) {
+        marsAudio.pause();
+        isPlaying = false;
+        userMuted = true;
+        syncAudioLabel();
+      } else {
+        userMuted = false;
+        await tryPlayMars();
+      }
+    });
+
+    window.addEventListener("load", tryPlayMars);
+    document.addEventListener("pointerdown", () => {
+      if (!isPlaying && !userMuted) tryPlayMars();
+    }, { once: true });
 
     applyState();
     updateWitaClock();
